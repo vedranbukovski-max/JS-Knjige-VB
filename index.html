@@ -9,20 +9,67 @@
 </head>
 <body class="bg-green-100 text-green-950">
     <main class="mx-auto max-w-2xl space-y-6 p-4">
-        <h1 class="text-3xl font-semibold">Osobna Knjižnica</h1>
-            <div>
-                <p></p>
-                <button></button>
+        <h1 class="flex items-center justify-center text-3xl font-semibold">Osobna Knjižnica</h1>
+            <div id="hint" class="flex items-center gap-3 bg-amber-100 p-4 rounded text-sm">
+                <p class="flex-1">Savjet: Tipka Esc u polju za pretragu briše upisani pojam.</p>
+                <button id="hint-close" type="button" class="rounded px-2 py-1 hover:bg-amber-200">Zatvori</button>
             </div>
-            <form>
-                <h2></h2>
+            <form id="add-form" class="space-y-4 rounded bg-white p-4 shadow" novalidate>
+                <h2 class="text-sl font-semibold">Dodaj knjigu</h2>
                 <div>
-                    <label></label>
-                    <input>
-                    <p></p>
+                    <label for="title" class="block text-sm font-medium">Naslov</label>
+                    <input id="title" name="title" type="text" class="w-full rounded border border-gray-300 px-2 py-1" required minlength="2" aria-describedby="title-error">
+                    <p id="title-error" class="text-red-500"></p>
                 </div>
+                <div>
+                    <label for="author" class="block text-sm font-medium">Autor</label>
+                    <input id="author" name="author" type="text" class="w-full rounded border border-gray-300 px-2 py-1" required minlength="2" aria-describedby="author-error">
+                    <p id="author-error" class="text-red-500"></p>
+                </div>
+                <div class="flex gap-3">
+                    <div class="flex-1">
+                        <label for="year" class="block text-sm font-medium">Godina</label>
+                        <input id="year" name="year" type="number" class="w-full rounded border border-gray-300 px-2 py-1" required min="0" max="9999" step="1" aria-describedby="year-error">
+                        <p id="year-error" class="text-red-500"></p>
+                    </div>
+                    <div class="flex-1">
+                        <label for="genre" class="block text-sm font-medium">Žanr</label>
+                        <select id="genre" name="genre" class="w-full rounded border border-gray-300 px-2 py-1" required aria-describedby="genre-error">
+                            <option value="">Odaberi žanr</option>
+                            <option value="djecji">Dječji</option>
+                            <option value="ljubavni">Ljubavni</option>
+                            <option value="povijesni">Povijesni</option>
+                            <option value="pustolovni">Pustolovni</option>
+                            <option value="filozofski">Filozofski</option>
+                            <option value="poezija">Poezija</option>
+                            <option value="znanstvena-fantastika">Znanstvena fantastika</option>
+                        </select>
+                        <p id="genre-error" class="text-red-500"></p>
+                    </div>
+                </div>
+                <label class="flex items-center gap-2 text-sm">
+                        <input name="read" type="checkbox">Pročitano
+                </label>
+                <button type="submit" class="rounded bg-green-600 px-4 py-2 text-white hover:bg-green-800">Dodaj knjigu</button>    
+                <p id="message" class="text-sm text-green-700" aria-live="polite"></p>
             </form>
+            <div class="flex flex-wrap gap-3">
+                <input id="search" type="text" placeholder="Pretraži po naslovu ili autoru" aria-label="Pretraga" class="flex-1 rounded border border-gray-300 bg-white px-2 py-1">
+                <select id="genre-filter" aria-label="Žanr" class="rounded border border-gray-300 bg-white px-2 py-1">
+                    <option value="">Svi žanrovi</option>
+                </select>
+                <select id="sort" aria-label="Sortiraj" class="rounded border border-gray-300 bg-white px-2 py-1">
+                    <option value="title-asc">Naslov (A-Ž)</option>
+                    <option value="title-desc">Naslov (Ž-A)</option>
+                    <option value="author-asc">Autor (A-Ž)</option>
+                    <option value="author-desc">Autor (Ž-A)</option>
+                    <option value="year-asc">Godina (najstarije prvo)</option>
+                    <option value="year-desc">Godina (najnovije prvo)</option>
+                </select>
+            </div>
+            <p id="counter" class="text-sm text-green-600"></p>
+            <ul id="list" class="space-y-2"></ul>
+            <p id="empty" hidden class=" text-green-500">Nema knjiga za prikaz.</p>
     </main>
-    
 </body>
 </html>
