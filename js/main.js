@@ -1,11 +1,6 @@
-const knjige = [
-    { id: crypto.randomUUID(), title: "Čudnovate zgode šegrta Hlapića", author: "Ivana Brlić Mažuranić", year: 1913, genre: "dječji", read: true },
-    { id: crypto.randomUUID(), title: "Gregov Dnevnik", author: "Jeff Kinney", year: 2007, genre: "dječji", read: true },
-    { id: crypto.randomUUID(), title: "Izbor iz poezije", author: "Antun Gustav Matoš", year: 1914, genre: "poezija", read: true },
-    { id: crypto.randomUUID(), title: "Stranac", author: "Albert Camus", year: 1942, genre: "filozofski", read: false },
-    { id: crypto.randomUUID(), title: "Tisuću devetsto osamdeset četvrta", author: "George Orwell", year: 1949, genre: "znanstvena-fantastika", read: false },
-    { id: crypto.randomUUID(), title: "Sramota je nemati", author: "Radovan Šešelj", year: 2023, genre: "poezija", read: false }
-];
+import { knjige } from "./podaci.js";
+import { form, titleInput, message, errorMessage, checkField, checkUniqueTitle } from "./validacija.js";
+console.log(knjige, form, titleInput, message, errorMessage, checkField, checkUniqueTitle);
 const list = document.querySelector("#list");
 const empty = document.querySelector("#empty");
 const counter = document.querySelector("#counter");
@@ -76,31 +71,6 @@ list.addEventListener("click", (e) => {
 document.querySelector("#hint-close").addEventListener("click", () => {
     document.querySelector("#hint").remove();
 }, { once: true });
-const form = document.querySelector("#add-form");
-const titleInput = form.elements.title;
-const message = document.querySelector("#message");
-function errorMessage(field) {
-    const v = field.validity;
-    if (v.valueMissing) return "Ovo polje je obavezno";
-    if (field.value.trim().length < field.minLength) return `Upišite barem ${field.minLength} znaka`;
-    if (v.badInput) return "Upišite broj";
-    if (v.rangeUnderflow) return `Najniža upisiva godina za djelo je ${field.min}`;
-    if (v.rangeOverflow) return `Najviša upisiva godina za djelo je ${field.max}`;
-    if (v.stepMismatch) return "Upiši cijeli broj godine.";
-    if (v.customError) return field.validationMessage;
-    return "";
-}
-function checkField(field) {
-    const text = errorMessage(field);
-    document.querySelector(`#${field.id}-error`).textContent = text;
-    field.setAttribute("aria-invalid", text !== "");
-    return text === "";
-}
-function checkUniqueTitle() {
-    const title = titleInput.value.trim().toLowerCase();
-    const exists = knjige.some((k) => k.title.toLowerCase() === title);
-    titleInput.setCustomValidity(exists ? "Knjiga s tim nazivom već postoji." : "");
-}
 let submitAttempted = false;
 form.addEventListener("submit", (e) => {
     e.preventDefault();
